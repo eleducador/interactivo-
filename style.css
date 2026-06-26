@@ -1,0 +1,202 @@
+/* Variables de Color (Amarillo, Rojo, Negro) */
+:root {
+    --primary-red: #D32F2F;
+    --primary-yellow: #FFC107;
+    --primary-black: #1A1A1A;
+    --text-light: #FFFFFF;
+    --bg-dark: #121212;
+    --card-bg: #242424;
+    --hover-yellow: #FFA000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-image: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(15, 15, 15, 0.65); /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(12px); /* Efecto de cristal esmerilado */
+    border: 2px solid var(--primary-red);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(211, 47, 47, 0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Screens Management */
+.screen {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Typography & Branding */
+.branding {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--primary-yellow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.branding-small {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--primary-yellow);
+}
+
+h1, h2 {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    background: linear-gradient(45deg, var(--primary-yellow), var(--primary-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: #B0B0B0;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background-color: var(--primary-yellow);
+    color: var(--primary-black);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+/* Question Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+#question-tracker {
+    font-weight: 600;
+    color: var(--primary-red);
+}
+
+/* Question Image */
+.question-img {
+    max-width: 100%;
+    height: 120px;
+    object-fit: contain;
+    margin: 0 auto 20px auto;
+    display: block;
+    background-color: white; /* Fondo blanco para logos oscuros/transparentes */
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Options Grid */
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.option-btn {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    border: 2px solid transparent;
+    padding: 15px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: inherit;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-yellow);
+    background-color: #2A2A2A;
+}
+
+/* Status Colors for Answers */
+.option-btn.correct {
+    background-color: #2e7d32; /* Green */
+    border-color: #4caf50;
+    color: white;
+}
+
+.option-btn.wrong {
+    background-color: var(--primary-red);
+    border-color: #f44336;
+    color: white;
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+}
+
+/* Results Display */
+.score-display {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary-yellow);
+    margin: 20px 0;
+    text-shadow: 0 0 20px rgba(255, 193, 7, 0.4);
+}
+
+.feedback-msg {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
